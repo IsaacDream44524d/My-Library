@@ -1,0 +1,369 @@
+:root {
+    --main-bg: #0B1220;
+    --card-bg: #111827;
+    --card-bd: #1F2937;
+    --primary-btn-clr: #2563EB;
+    --btn-hover-clr: #3B82F6;
+    --tx-primary-clr: #F9FAFB;
+    --tx-secondary-clr: #D1D5DB;
+    --txt-dark-clr: #020202;
+
+    --fantasy: #2563EB;
+    --fiction: #F59E0B;
+    --thriller: #DC2626;
+    --non-fiction: #6B7280;
+    --history: #0EA5E9;
+    --others: #00f6ac;
+    --romance: #EC4899;
+    --mystery: #7C3AED;
+    --horror: #111827;
+    --science-fiction: #10B981;
+    --biography: #F97316;
+    --self-help: #A855F7;
+    --adventure: #22C55E;
+    --poetry: #F43F5E;
+    --drama: #EAB308;
+    --comedy: #14B8A6;
+    --productivity: #06B6D4;
+    --programming: #3B82F6;
+    --code: #1F2937;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    text-decoration: none;
+}
+
+a {
+    list-style: none;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: var(--main-bg);
+    padding: 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 20px;
+}
+
+nav>div:first-child {
+    color: var(--tx-primary-clr);
+    font-size: 1.5rem;
+}
+
+button {
+    display: flex;
+    align-items: center;
+}
+
+nav button {
+    color: var(--tx-primary-clr);
+    font-size: 1rem;
+    background-color: var(--primary-btn-clr);
+    padding: .3rem 1rem;
+    border: 1px solid var(--btn-hover-clr);
+    border-radius: 8px;
+    transition: .3s ease-in;
+    margin-right: auto;
+}
+
+nav button:hover {
+    background-color: var(--btn-hover-clr);
+    opacity: .8;
+    cursor: pointer;
+}
+
+.books-container {
+    background-color: #101723;
+    min-height: 100vh;
+    width: inherit;
+    margin-top: 3rem;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.quick-links {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+.quick-links button {
+    border: none;
+    background: transparent;
+    color: var(--tx-primary-clr);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+}
+
+.quick-links button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--btn-hover-clr);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+.quick-links button:hover::after {
+    transform: scaleX(1);
+}
+
+
+
+/* fix dimension when making grid to match with book cards */
+.add-card button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--card-bd);
+    background-color: var(--card-bg);
+    border-radius: 7px;
+    box-shadow: var(--card-shadow);
+    color: var(--tx-primary-clr);
+    font-size: 1.5rem;
+    transition: .3s ease-in;
+
+    width: 100%;
+    height: 100%;
+}
+
+.add-card button:hover {
+    opacity: .8;
+    cursor: pointer;
+}
+
+div.card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--card-bd);
+    border-radius: 8px;
+}
+
+div.card .book-img img {
+    width: 100%;
+    height: 250px;
+    aspect-ratio: 3/4;
+    /* object-fit: cover; */
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+}
+
+.card-info {
+    padding: 1rem;
+}
+
+.card-info .author {
+    color: var(--tx-primary-clr);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.card-info .title {
+    color: var(--tx-secondary-clr);
+}
+
+.book-footer {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.book-footer .del-btn {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    transition: .3s ease-in;
+    color: var(--tx-primary-clr);
+}
+
+.book-footer .del-btn:hover {
+    color: red;
+    cursor: pointer;
+}
+
+.book-footer .genre, .book-footer .status {
+    padding: 3px 6px;
+    background-color: white;
+    border-radius: 8px;
+    min-width: fit-content;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    max-width: 100%;
+}
+
+
+
+
+.books-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+    gap: 1.5rem;
+    margin-left: 1.5rem;
+}
+
+/* modal */
+.modal-info {
+    border: 2px solid var(--card-bd);
+    color: var(--tx-primary-clr);
+    background-color: #182134;
+    width: 35%;
+    min-height: 50%;
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 40px;
+    border-radius: 10px;
+
+    animation-name: animateModal;
+    animation-duration: 0.4s;
+
+    padding: 1rem 2rem;
+    display: none;
+    position: fixed;
+}
+
+.modal-info .close-icon {
+    text-align: end;
+    font-size: 15px;
+    transition: .3s ease-in;
+}
+
+.modal-info .close-icon:hover {
+    color: red;
+    cursor: pointer;
+}
+
+.modal-info.active {
+    display: block;
+    z-index: 1;
+}
+
+.modal-info.hidden {
+    display: none;
+}
+
+.modal-info .form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 1rem 0;
+}
+
+.form-group input, select {
+    width: 100%;
+    height: 35px;
+    padding: 10px;
+    background-color: #1F2937;
+    border: 1px solid #020202;
+    color: var(--tx-primary-clr);
+    font-size: 16px;
+}
+
+
+
+.action-btn {
+    display: flex;
+    width: 100%;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.action-btn button {
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    padding: .4rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--tx-primary-clr);
+    font-size: 15px;
+    transition: .3s ease-in;
+}
+
+.action-btn button:hover {
+    opacity: .8;
+}
+
+.action-btn button:first-child {
+    border: 2px solid var(--card-bg);
+    background-color:#1F2937 ;
+}
+
+.action-btn button:last-child {
+    border: 2px solid var(--primary-btn-clr);
+    background-color: var(--primary-btn-clr);
+}
+
+
+@keyframes animateModal {
+    from {
+        top: -300px;
+        opacity: 0;
+    }
+
+    to {
+        top: 50%;
+        opacity: 1;
+    }
+}
+
+.container.blurred {
+    filter: blur(3px);
+}
+
+@media  (max-width: 60rem) {
+    .modal-info {
+        position: absolute;
+        width: 100%;
+        margin-left:0 auto;
+        height: fit-content;
+    }
+
+    input[type='text'],
+    input[type='number'],
+    select {
+        width: 100%;
+        
+        
+    }
+
+    button {
+        width: 100%;
+    }
+}

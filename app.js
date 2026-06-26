@@ -155,10 +155,9 @@ function displayBooks() {
         container.appendChild(card);
     });
 
-
-
     // add color to the genre tag
     genreColor()
+    bookStatusColor()
 
     // DELETE BUTTON HANDLER
     document.querySelectorAll('.del-btn').forEach(btn => {
@@ -185,16 +184,33 @@ function displayBooks() {
 
 function updateBookStatus() {
 
-    document.querySelectorAll('status').forEach(status_btn => {
+    document.querySelectorAll('.status').forEach(status_btn => {
 
         status_btn.addEventListener("click", (e) => {
-            console.log('clicked')
-            const toUpdateCard = e.target.closest(".book");
-            console.log(toUpdateCard)
+            const UpdateCardEl = e.target.closest(".book");
+            const UpdateBook = library.find(book => book.id === UpdateCardEl.dataset.id);
 
-            // if (ToDeleteCard) {
-            //     deleteBook(ToDeleteCard.dataset.id);
-            // }
+            let current_status = UpdateBook.status;
+
+            switch (current_status) {
+                case 'Read':
+                    UpdateBook.status = 'Reading';
+                    break
+
+                case 'Not Read':
+                    UpdateBook.status = 'Read';
+                    break
+
+                case 'Reading':
+                    UpdateBook.status = 'Not Read';
+                    break
+
+                default:
+                    UpdateBook.status = 'Not Read'
+            }
+
+            saveLibrary(library)
+            displayBooks()
 
         });
 
@@ -210,12 +226,12 @@ function genreColor() {
     const cards = document.querySelectorAll('.book');
 
     cards.forEach(card => {
-        const genreEl = card.querySelector('.genre'); const bookStatus = genreEl.textContent.trim().toLowerCase();
+        const genreEl = card.querySelector('.genre'); const bookGenre = genreEl.textContent.trim().toLowerCase();
 
         let matched = false;
 
         for (let i = 0; i < book_genre.length; i++) {
-            if (book_genre[i] === bookStatus) {
+            if (book_genre[i] === bookGenre) {
                 genreEl.style.backgroundColor = `var(--${book_genre[i]})`;
                 matched = true;
                 break;
@@ -281,6 +297,33 @@ form.addEventListener('submit', (event) => {
     document.querySelector('.container').classList.remove('blurred');
     document.querySelector('form').reset()
 })
+
+function bookStatusColor() {
+    const status_tag = document.querySelectorAll('.status');
+    status_tag.forEach(tag => {
+
+        const tag_content = tag.textContent.trim()
+
+        if (tag_content === 'Read') {
+            tag.style.backgroundColor = '#22C55E'
+        }
+
+        else if (tag_content === 'Reading') {
+            tag.style.backgroundColor = '#3B82F6'
+        }
+
+        else if (tag_content === 'Not Read') {
+            tag.style.backgroundColor = '#9CA3AF'
+        }
+
+        else {
+            tag.style.backgroundColor = 'white'
+        }
+
+        
+
+    });
+};
 
 
 

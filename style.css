@@ -224,6 +224,12 @@ div.card .book-img img {
     min-width: fit-content;
 }
 
+.status {
+    color: var(--tx-primary-clr);
+    padding: 15px;
+    cursor: pointer;
+}
+
 button {
     display: flex;
     justify-content: center;
@@ -371,5 +377,3 @@ button {
         width: 100%;
     }
 }
-
-

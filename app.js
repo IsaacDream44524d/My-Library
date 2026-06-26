@@ -93,7 +93,7 @@ class Book {
     }
 }
 
-Book.prototype.info = function () { return `${this.title} by ${this.author}, has ${this.pages} pages, ${this.genre} and  it is ${this.status}`; };
+Book.prototype.info = function () { return `${this.title} by ${this.author}, has ${this.pages} pages, ${this.genre} and its currently states is ${this.status}`; };
 
 // create a new book
 function createBook(data) {
@@ -105,9 +105,9 @@ function createBook(data) {
 
         book_author = data.author;
         book_cover_url = data.link;
-        book_genre = data.genre
+        book_status = data.status
         book_title = data.title;
-        book_status = data.status;
+        book_genre = data.genre;
         book_pages = data.pages;
 
     }
@@ -144,10 +144,10 @@ function displayBooks() {
         card.querySelector(".book-img img").src = book.cover_url;
         card.querySelector(".author").innerText = book.author;
         card.querySelector(".title").innerText = book.title;
-        card.querySelector(".genre").innerText = book.genre;
         card.querySelector(".status").innerText = book.status;
+        card.querySelector(".genre").innerText = book.genre;
 
-        card.querySelector(".del-btn").dataset.id = book.id;
+        card.dataset.id = book.id;
 
         card.classList.add("book");
         card.style.display = "block";
@@ -157,24 +157,66 @@ function displayBooks() {
 
 
 
-
+    // add color to the genre tag
     genreColor()
+
+    // DELETE BUTTON HANDLER
+    document.querySelectorAll('.del-btn').forEach(btn => {
+
+        btn.addEventListener("click", (e) => {
+
+            const toDeleteCard = e.target.closest(".book");
+
+            if (toDeleteCard) {
+                deleteBook(toDeleteCard.dataset.id);
+            }
+
+        });
+
+    });
+
+    // change book reading status
+    updateBookStatus()
+
+
+
+};
+
+
+function updateBookStatus() {
+
+    document.querySelectorAll('status').forEach(status_btn => {
+
+        status_btn.addEventListener("click", (e) => {
+            console.log('clicked')
+            const toUpdateCard = e.target.closest(".book");
+            console.log(toUpdateCard)
+
+            // if (ToDeleteCard) {
+            //     deleteBook(ToDeleteCard.dataset.id);
+            // }
+
+        });
+
+    });
+
+
 }
 
 
 function genreColor() {
-    const book_genres = ["fantasy", "fiction", "thriller", "non-fiction", "history", "romance", "mystery", "horror", "science-fiction", "biography", "self-help", "adventure", "poetry", "drama", "comedy", "productivity", "programming", "code", "others"];
+    const book_genre = ["fantasy", "fiction", "thriller", "non-fiction", "history", "romance", "mystery", "horror", "science-fiction", "biography", "self-help", "adventure", "poetry", "drama", "comedy", "productivity", "programming", "code", "others"];
 
     const cards = document.querySelectorAll('.book');
 
     cards.forEach(card => {
-        const genreEl = card.querySelector('.genre'); const bookGenre = genreEl.textContent.trim().toLowerCase();
+        const genreEl = card.querySelector('.genre'); const bookStatus = genreEl.textContent.trim().toLowerCase();
 
         let matched = false;
 
-        for (let i = 0; i < book_genres.length; i++) {
-            if (book_genres[i] === bookGenre) {
-                genreEl.style.backgroundColor = `var(--${book_genres[i]})`;
+        for (let i = 0; i < book_genre.length; i++) {
+            if (book_genre[i] === bookStatus) {
+                genreEl.style.backgroundColor = `var(--${book_genre[i]})`;
                 matched = true;
                 break;
             }
@@ -196,23 +238,6 @@ function deleteBook(bookId) {
 
     displayBooks();
 }
-
-
-
-// DELETE BUTTON HANDLER
-container.addEventListener("click", (e) => {
-
-    const deleteBtn = e.target.closest(".del-btn");
-
-    if (deleteBtn) {
-        deleteBook(deleteBtn.dataset.id);
-    }
-
-});
-
-
-// INITIAL RENDER
-displayBooks();
 
 // modal
 const modal = document.querySelector('#modal');
@@ -256,6 +281,11 @@ form.addEventListener('submit', (event) => {
     document.querySelector('.container').classList.remove('blurred');
     document.querySelector('form').reset()
 })
+
+
+
+// INITIAL RENDER
+displayBooks();
 
 
 

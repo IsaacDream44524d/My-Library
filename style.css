@@ -112,11 +112,15 @@ nav button:hover {
 .quick-links button {
     border: none;
     background: transparent;
-    color: var(--tx-primary-clr);
+    color: var(--tx-secondary-clr);
     font-weight: 700;
     font-size: 16px;
     cursor: pointer;
     position: relative;
+}
+
+.quick-links button:first-child {
+    color: var(--tx-primary-clr);
 }
 
 .quick-links button::after {
@@ -367,3 +371,5 @@ button {
         width: 100%;
     }
 }
+
+

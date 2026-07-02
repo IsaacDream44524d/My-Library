@@ -1,7 +1,7 @@
 # MyLibrary
 
 A simple library management project built while learning JavaScript,
-🔗 based on  [**The Odin Project**](https://example.com) JavaScript curriculum.
+🔗 based on  [**The Odin Project**](https://www.theodinproject.com) JavaScript curriculum.
 
 ## About
 
@@ -30,4 +30,4 @@ This project is part of my JavaScript learning journey and focuses on understand
 
 ## Live Demo
 
-🔗 [**Live Demo** ](https://your-username.github.io/mylibrary/)
+[**Live Demo** ](https://isaacdream44524d.github.io/My-Library/)

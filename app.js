@@ -316,8 +316,8 @@ function bookStatusColor() {
             tag.style.backgroundColor = '#9CA3AF'
         }
 
-        else {
-            tag.style.backgroundColor = 'white'
+        else if (tag_content === 'Want to read'){
+            tag.style.backgroundColor = '#9CA3AF'
         }
 
         

@@ -266,7 +266,6 @@ button {
 
     padding: 1rem 2rem;
     display: none;
-    position: fixed;
 }
 
 .modal-info .close-icon {
@@ -359,10 +358,12 @@ button {
 
 @media  (max-width: 60rem) {
     .modal-info {
-        position: absolute;
+        position: fixed;
         width: 100%;
         margin-left:0 auto;
         height: fit-content;
+        top: 45%;
+        left: 50%;
     }
 
     input[type='text'],
